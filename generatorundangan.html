@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Generator Undangan</title>
+  </head>
+  <body>
+    <h3>Generator Link Undangan</h3>
+
+    <textarea
+      id="daftarNama"
+      rows="10"
+      placeholder="Masukkan nama (1 baris 1 orang)"
+    ></textarea>
+    <br /><br />
+
+    <button onclick="generate()">Generate Link</button>
+
+    <pre id="hasil"></pre>
+
+    <script>
+      function generate() {
+        const base = "https://undanganmu.vercel.app/?to=";
+        const input = document.getElementById("daftarNama").value;
+        const names = input.split("\n");
+
+        let hasil = "";
+
+        names.forEach((nama) => {
+          if (nama.trim() !== "") {
+            const encoded = encodeURIComponent(nama.trim());
+            hasil += base + encoded + "\n";
+          }
+        });
+
+        document.getElementById("hasil").innerText = hasil;
+      }
+    </script>
+  </body>
+</html>
