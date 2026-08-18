@@ -1,39 +1,72 @@
 <!doctype html>
-<html>
+<html lang="id">
   <head>
+    <meta charset="UTF-8" />
     <title>Generator Undangan</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 20px;
+      }
+      textarea {
+        width: 100%;
+        max-width: 500px;
+        padding: 10px;
+      }
+      button {
+        padding: 8px 16px;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+      pre {
+        background: #f4f4f4;
+        padding: 12px;
+        border-radius: 4px;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+    </style>
   </head>
   <body>
     <h3>Generator Link Undangan</h3>
 
-    <textarea
-      id="daftarNama"
-      rows="10"
-      placeholder="Masukkan nama (1 baris 1 orang)"
-    ></textarea>
+    <textarea id="daftarNama" rows="8" placeholder="Isi di Sini"></textarea>
     <br /><br />
 
-    <button onclick="generate()">Generate Link</button>
+    <button id="btnGenerate" type="button">Generate Link</button>
 
-    <pre id="hasil"></pre>
+    <h4>Hasil URL:</h4>
+    <pre id="hasil">Link akan muncul di sini setelah menekan tombol...</pre>
 
     <script>
-      function generate() {
-        const base = "https://undanganmu.vercel.app/?to=";
-        const input = document.getElementById("daftarNama").value;
-        const names = input.split("\n");
+      // Menggunakan Event Listener modern
+      document
+        .getElementById("btnGenerate")
+        .addEventListener("click", function () {
+          const base = "https://andri-dan-zakiah.vercel.app/?to=";
+          const input = document.getElementById("daftarNama").value;
 
-        let hasil = "";
+          // Mengatasi variasi pemisah baris (Windows \r\n vs Linux/Mac \n)
+          const names = input.split(/\r?\n/);
 
-        names.forEach((nama) => {
-          if (nama.trim() !== "") {
-            const encoded = encodeURIComponent(nama.trim());
-            hasil += base + encoded + "\n";
+          const listHasil = [];
+
+          names.forEach((nama) => {
+            const namaBersih = nama.trim();
+            if (namaBersih !== "") {
+              listHasil.push(base + encodeURIComponent(namaBersih));
+            }
+          });
+
+          const outputElem = document.getElementById("hasil");
+
+          if (listHasil.length > 0) {
+            outputElem.textContent = listHasil.join("\n");
+          } else {
+            outputElem.textContent =
+              "Mohon isi setidaknya satu nama terlebih dahulu.";
           }
         });
-
-        document.getElementById("hasil").innerText = hasil;
-      }
     </script>
   </body>
 </html>

@@ -3,7 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Elegant Invitation</title>
+
+    <!-- Open Graph / WhatsApp Preview -->
+    <meta property="og:type" content="website" />
+
+    <meta property="og:title" content="Undangan Pernikahan Andri & Zakiah" />
+
+    <meta
+      property="og:description"
+      content="Dengan memohon rahmat dan ridha Allah Subhanahu wa Ta’ala, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan Andri & Zakiah."
+    />
+
+    <meta
+      property="og:image"
+      content="https://andri-dan-zakiah.vercel.app/assets/img/cover.png"
+    />
+
+    <meta property="og:url" content="https://andri-dan-zakiah.vercel.app/" />
+
+    <meta
+      property="og:site_name"
+      content="Undangan Pernikahan Andri & Zakiah"
+    />
+
+    <title>Andri & Zakiah</title>
 
     <!-- Bootstrap -->
     <link
@@ -534,7 +557,7 @@
       <h3>
         Kepada Yth: Bapak/Ibu/Saudara/i <br />
         <br />
-        <span id="namaTamu">Syifa Ur Rahmi</span>
+        <span id="namaTamu"></span>
       </h3>
       <!-- <p class="small">Tap untuk membuka undangan</p> -->
       <button class="btn btn-custom mt-4" onclick="openInvitation()">
@@ -858,7 +881,7 @@
       <div class="d-flex justify-content-center gap-3">
         <!-- WhatsApp -->
         <a
-          href="https://wa.me/628XXXXXXXXXX"
+          href="https://wa.me/6285932496032"
           target="_blank"
           class="social-icon"
         >
@@ -1000,6 +1023,7 @@
       const app = initializeApp(firebaseConfig);
       const db = getDatabase(app);
 
+      console.log("Firebase berhasil terhubung");
       // KIRIM DATA
       window.kirimUcapan = function () {
         const nama = document.getElementById("nama").value;
@@ -1023,25 +1047,49 @@
       // TAMPILKAN DATA REALTIME
       const list = document.getElementById("listUcapan");
 
-      onValue(ref(db, "ucapan"), (snapshot) => {
-        list.innerHTML = "";
-        const data = snapshot.val();
+      console.log("Element listUcapan:", list);
 
-        if (!data) return;
+      onValue(
+        ref(db, "ucapan"),
+        (snapshot) => {
+          console.log("Snapshot:", snapshot);
+          console.log("Ada data:", snapshot.exists());
+          console.log("Data:", snapshot.val());
 
-        Object.keys(data)
-          .reverse()
-          .forEach((key) => {
-            const item = data[key];
+          list.innerHTML = "";
 
-            list.innerHTML += `
-        <div class="card-elegant mb-2 p-3">
-          <strong>${item.nama}</strong>
-          <p class="mb-0">${item.pesan}</p>
-        </div>
-      `;
-          });
-      });
+          const data = snapshot.val();
+
+          if (!data) {
+            list.innerHTML = `
+            <p class="text-center text-muted">
+                Belum ada ucapan.
+            </p>
+        `;
+            return;
+          }
+
+          Object.values(data)
+            .reverse()
+            .forEach((item) => {
+              console.log("Item:", item);
+
+              const card = document.createElement("div");
+
+              card.className = "card-elegant mb-2 p-3";
+
+              card.innerHTML = `
+            <strong>${item.nama}</strong>
+            <p class="mb-0">${item.pesan}</p>
+        `;
+
+              list.appendChild(card);
+            });
+        },
+        (error) => {
+          console.error("ERROR FIREBASE:", error);
+        },
+      );
     </script>
 
     <script>
